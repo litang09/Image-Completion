@@ -12,54 +12,48 @@ The images in each set are displayed below, from left to right: Input, Mask, and
 
 ### Case 1
 
-<div style="display: flex; gap: 12px; align-items: center;">
-  <div style="flex: 1; text-align: center;">
-    <p>Input</p>
-    <img src="completion/input1.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-  <div style="flex: 1; text-align: center;">
-    <p>Mask</p>
-    <img src="completion/input1_mask.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-  <div style="flex: 1; text-align: center;">
-    <p>Patch</p>
-    <img src="completion/input1_patch.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-</div>
+<table>
+  <tr>
+    <td align="center">Input</td>
+    <td align="center">Mask</td>
+    <td align="center">Patch</td>
+  </tr>
+  <tr>
+    <td><img src="completion/input1.jpg" width="250"></td>
+    <td><img src="completion/input1_mask.jpg" width="250"></td>
+    <td><img src="completion/input1_patch.jpg" width="250"></td>
+  </tr>
+</table>
 
 ### Case 2
 
-<div style="display: flex; gap: 12px; align-items: center;">
-  <div style="flex: 1; text-align: center;">
-    <p>Input</p>
-    <img src="completion/input2.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-  <div style="flex: 1; text-align: center;">
-    <p>Mask</p>
-    <img src="completion/input2_mask.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-  <div style="flex: 1; text-align: center;">
-    <p>Patch</p>
-    <img src="completion/input2_patch.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-</div>
+<table>
+  <tr>
+    <td align="center">Input</td>
+    <td align="center">Mask</td>
+    <td align="center">Patch</td>
+  </tr>
+  <tr>
+    <td><img src="completion/input2.jpg" width="250"></td>
+    <td><img src="completion/input2_mask.jpg" width="250"></td>
+    <td><img src="completion/input2_patch.jpg" width="250"></td>
+  </tr>
+</table>
 
 ### Case 3
 
-<div style="display: flex; gap: 12px; align-items: center;">
-  <div style="flex: 1; text-align: center;">
-    <p>Input</p>
-    <img src="completion/input3.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-  <div style="flex: 1; text-align: center;">
-    <p>Mask</p>
-    <img src="completion/input3_mask.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-  <div style="flex: 1; text-align: center;">
-    <p>Patch</p>
-    <img src="completion/input3_patch.jpg" style="width: 100%; height: 220px; object-fit: contain;">
-  </div>
-</div>
+<table>
+  <tr>
+    <td align="center">Input</td>
+    <td align="center">Mask</td>
+    <td align="center">Patch</td>
+  </tr>
+  <tr>
+    <td><img src="completion/input3.jpg" width="250"></td>
+    <td><img src="completion/input3_mask.jpg" width="250"></td>
+    <td><img src="completion/input3_patch.jpg" width="250"></td>
+  </tr>
+</table>
 
 
 ### Core Algorithms
@@ -70,7 +64,7 @@ The missing region is first dilated to obtain an expanded region. The context re
 
 This context region is used to match the candidate patch image, with the goal of ensuring visual consistency between the patch and the surrounding image.
 
-The matching process uses pixel-wise SSD (Sum of Squared Differences) in the L*a*b* color space.
+The matching process uses pixel-wise SSD (Sum of Squared Differences) in the L\*a\*b\* color space.
 
 #### 2. Graph Cut
 
@@ -88,15 +82,12 @@ $$
 
 The optimization objective is:
 
-$$
-\boxed{
+```math
+\begin{aligned}
 \min_L E(L)
-=
-\sum_{p\in B}D_p(L_p)
-+
-\sum_{(p,q)\in\mathcal N}V_{pq}(L_p,L_q)
-}
-$$
+&= \sum_{p\in B}D_p(L_p) + \sum_{(p,q)\in\mathcal N}V_{pq}(L_p,L_q)
+\end{aligned}
+```
 
 The energy function consists of two components:
 
@@ -114,12 +105,12 @@ Here, \(d(p,M)\) denotes the distance from pixel \(p\) to the missing region, an
 
 **(2) Pairwise Cost: Seam Cost**
 
-$$
+```math
 V_{pq}(L_p,L_q)
 =
 \lambda_s(g_p+g_q)
-\cdot \mathbb{I}(L_p\neq L_q)
-$$
+\cdot \mathbf{1}_{L_p\neq L_q}
+```
 
 where:
 
